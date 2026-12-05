@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a12">
+  <meta name="description" content="NYXEN Studio ile 3D modelleri ve şematik dosyalarını açın, Minecraft bloklarıyla düzenleyin ve dünyanıza aktarın.">
+  <title>NYXEN Studio — Minecraft model düzenleme</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="cube" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z M3 8l9 5 9-5M12 13v8"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7L12 2Z"/></symbol>
+      <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="brush" viewBox="0 0 24 24"><path d="m14 6 4-4 4 4-10 10-4-4 6-6ZM8 12c-5 0-4 6-6 8 5 1 10-1 10-4"/></symbol>
+      <symbol id="dropper" viewBox="0 0 24 24"><path d="M12 3l9 9-3 3-2-2-6 6H6v-4l6-6-2-2 2-2Zm1 1 2 2"/></symbol>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+      <symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+      <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m13-5v5h-5M3 12h18"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="discord" viewBox="0 0 24 24"><path d="M8.5 8.5c2.6-1.2 4.4-1.2 7 0"/><path d="M8 16c1.3 1 2.7 1.4 4 1.4s2.7-.4 4-1.4"/><path d="M8.5 8.5c-.8.2-1.5.5-2.2.8C4.8 11.9 4.7 16 4.7 16s1.6 1.8 4.6 2.5"/><path d="M15.5 8.5c.8.2 1.5.5 2.2.8 1.5 2.6 1.6 6.7 1.6 6.7s-1.6 1.8-4.6 2.5"/><circle cx="9.3" cy="12.7" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="12.7" r="1" fill="currentColor" stroke="none"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="header">
+    <nav class="nav wrap" aria-label="Ana menü">
+      <a class="brand" href="#anasayfa">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <span>NYXEN<span class="brand-sub">STUDIO</span></span>
+      </a>
+      <button class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav-links"><svg><use href="#menu"/></svg></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#duzenleme">Düzenleme</a>
+        <a href="#nasil-calisir">Nasıl çalışır?</a>
+        <a href="#fiyat">Fiyat</a>
+        <a href="#sss">SSS</a>
+        <a class="discord-link" href="https://discord.gg/8czMRFbEye" target="_blank" rel="noreferrer"><svg><use href="#discord"/></svg> Discord</a>
+        <a class="button button-small" href="#fiyat">Lisans al <svg><use href="#arrow"/></svg></a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <main id="anasayfa">
+    <section class="hero wrap">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="status-dot"></span> MINECRAFT MODEL DÜZENLEME UYGULAMASI</div>
+        <h1>3D modelini ve şematiğini<br><span class="gradient-text">blok blok düzenle.</span></h1>
+        <p class="hero-desc">NYXEN Studio ile 3D modelleri ve şematik dosyalarını aç, blokları düzenle, boya, katman katman kontrol et ve Minecraft dünyana hazır hale getir.</p>
+        <div class="hero-actions">
+          <a class="button" href="#fiyat">Lisans satın al <svg><use href="#arrow"/></svg></a>
+          <a class="button button-secondary" href="https://discord.gg/8czMRFbEye" target="_blank" rel="noreferrer"><svg><use href="#discord"/></svg> Discord'a katıl</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg><use href="#check"/></svg> 3D model desteği</span>
+          <span><svg><use href="#check"/></svg> Şematik dosyası yükleme</span>
+          <span><svg><use href="#check"/></svg> Boyama ve kesit araçları</span>
+        </div>
+      </div>
+
+      <div class="app-stage" id="editor">
+        <div class="app-caption">
+          <span><i></i> NYXEN STUDIO <span class="caption-muted">/ MODEL EDİTÖRÜ</span></span>
+          <span class="live-label"><i></i> Uygulama ekran görüntüsü</span>
+        </div>
+        <div class="editor-tabs" aria-label="Editör önizlemesi">
+          <button class="active" data-view="full" aria-pressed="true">Genel görünüm</button>
+          <button data-view="model" aria-pressed="false">Model</button>
+          <button data-view="palette" aria-pressed="false">Palet</button>
+          <button data-view="parts" aria-pressed="false">Parçalar</button>
+          <button class="expand" id="expand" aria-label="Görüntüyü büyüt">⤢</button>
+        </div>
+        <div class="app-window" data-view="full">
+          <img src="assets/studio.webp" alt="NYXEN Studio model editörü ekran görüntüsü" width="1919" height="1008" fetchpriority="high">
+        </div>
+        <div class="view-note" id="view-note" aria-live="polite">Editörün genel görünümü • Sekmelerle ayrıntıları incele.</div>
+        <div class="app-stats">
+          <div><strong>109.819</strong><span>Örnek modeldeki blok</span></div>
+          <div><strong>45</strong><span>Farklı blok türü</span></div>
+          <div><strong>209 × 256 × 76</strong><span>Örnek model boyutu</span></div>
+          <span class="stats-note">Görseldeki örnek projeden alınan değerler.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap demo-section" id="duzenleme">
+      <div class="demo-shell">
+        <div class="demo-copy">
+          <span class="section-kicker">DÜZENLEME ARAÇLARI</span>
+          <h2>Boyama, seçim ve kesit araçları tek yerde.</h2>
+          <p>Model üzerinde hızlı çalışman için gereken temel araçları aynı ekranda kullan. Sağ taraftaki blok sahnesinde görünümü döndürüp renk ve katman değişimini inceleyebilirsin.</p>
+
+          <div class="tool-list">
+            <article>
+              <span class="tool-icon"><svg><use href="#brush"/></svg></span>
+              <div><h3>Boyama</h3><p>Kalem aracıyla blokları tek tek renklendir.</p></div>
+            </article>
+            <article>
+              <span class="tool-icon"><svg><use href="#dropper"/></svg></span>
+              <div><h3>Damlalık</h3><p>Modeldeki mevcut bloğu seçip aynı paletle devam et.</p></div>
+            </article>
+            <article>
+              <span class="tool-icon"><svg><use href="#spark"/></svg></span>
+              <div><h3>Akıllı seçim</h3><p>Belirli alanları hedefleyip yalnızca seçili bölgeleri düzenle.</p></div>
+            </article>
+            <article>
+              <span class="tool-icon"><svg><use href="#layers"/></svg></span>
+              <div><h3>Model parçaları</h3><p>Grupları ayır, parçaları yönet ve düzeni koru.</p></div>
+            </article>
+            <article>
+              <span class="tool-icon"><svg><use href="#scan"/></svg></span>
+              <div><h3>Kesit görünümü</h3><p>X, Y ve Z eksenlerinde iç katmanları açığa çıkar.</p></div>
+            </article>
+          </div>
+
+          <div class="demo-controls-panel">
+            <div>
+              <div class="demo-label">Renk paleti</div>
+              <div class="swatches" aria-label="Renk paleti">
+                <button data-color="violet" class="chosen" aria-pressed="true" aria-label="Mor" style="--swatch:#a491ff"></button>
+                <button data-color="cyan" aria-pressed="false" aria-label="Mavi" style="--swatch:#62dded"></button>
+                <button data-color="amber" aria-pressed="false" aria-label="Altın" style="--swatch:#f3b66b"></button>
+                <button data-color="mono" aria-pressed="false" aria-label="Gri" style="--swatch:#c6cad7"></button>
+              </div>
+            </div>
+
+            <div>
+              <label class="demo-label" for="slice">Katman görünümü <output id="slice-value">%100</output></label>
+              <input id="slice" type="range" min="1" max="12" value="12">
+            </div>
+
+            <div class="demo-buttons">
+              <button id="spin" class="mini-btn" aria-pressed="true">⏸ Dönüşü durdur</button>
+              <button id="reset-demo" class="mini-btn">↺ Sıfırla</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-viewport">
+          <div class="viewport-label"><span class="status-dot"></span> BLOK SAHNESİ</div>
+          <canvas id="voxel-demo" aria-label="Döndürülebilen örnek blok sahnesi"></canvas>
+          <div class="viewport-hint">Sürükleyerek döndür · Renk değiştir · <span id="block-count">0</span> görünür blok</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="ozellikler">
+      <div class="section-intro">
+        <span class="section-kicker">ÖZELLİKLER</span>
+        <h2>Modelini içe aktar, düzenle ve dışa çıkar.</h2>
+        <p>NYXEN Studio hem sıfırdan başlayan işler hem de mevcut şematikler üzerinde düzenleme yapmak için tasarlandı.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature schematic-feature">
+          <div class="feature-top"><span class="feature-icon"><svg><use href="#layers"/></svg></span><span class="feature-num">IMPORT</span></div>
+          <h3>Şematik dosyalarını aç</h3>
+          <p>Mevcut Minecraft şematiklerini içe aktar, bloklarını düzenle, yeniden renklendir ve yapıyı kaybetmeden üzerinde çalış.</p>
+          <div class="file-visual"><span><svg><use href="#layers"/></svg> Şematik</span><span class="file-arrow">→</span><span><svg><use href="#grid"/></svg> Düzenleme</span><span class="file-arrow">→</span><span><svg><use href="#export"/></svg> Çıkış</span></div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-top"><span class="feature-icon"><svg><use href="#cube"/></svg></span><span class="feature-num">01</span></div>
+          <h3>3D model dönüşümü</h3>
+          <p>3D modellerini Minecraft blok düzenine çevir ve sonucu anında önizle.</p>
+          <div class="feature-tags"><span>3D Model</span><span>Voxel</span></div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-top"><span class="feature-icon"><svg><use href="#spark"/></svg></span><span class="feature-num">02</span></div>
+          <h3>Akıllı alan seçimi</h3>
+          <p>Belirli bölgeleri seç ve düzenlemeyi yalnızca istediğin alanda uygula.</p>
+          <div class="feature-tags"><span>Akıllı seçim</span><span>Kontrol</span></div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-top"><span class="feature-icon"><svg><use href="#brush"/></svg></span><span class="feature-num">03</span></div>
+          <h3>Boyama ve palet</h3>
+          <p>Kalem, damlalık ve blok paleti ile görünümü dilediğin gibi şekillendir.</p>
+          <div class="feature-tags"><span>Boyama</span><span>Palet</span></div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-top"><span class="feature-icon"><svg><use href="#layers"/></svg></span><span class="feature-num">04</span></div>
+          <h3>Parça yönetimi</h3>
+          <p>Model gruplarını ayır, tek tek seç ve daha temiz bir çalışma düzeni kur.</p>
+          <div class="feature-tags"><span>Gruplar</span><span>Parçalar</span></div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-top"><span class="feature-icon"><svg><use href="#scan"/></svg></span><span class="feature-num">05</span></div>
+          <h3>Kesit araçları</h3>
+          <p>X, Y ve Z kesitleriyle modelin içini aç ve detayları katman katman incele.</p>
+          <div class="feature-tags"><span>X / Y / Z</span><span>Kesit</span></div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-top"><span class="feature-icon"><svg><use href="#export"/></svg></span><span class="feature-num">06</span></div>
+          <h3>Minecraft'a aktar</h3>
+          <p>Düzenlediğin modeli dışa aktar ve dünyanda kullanıma hazır hale getir.</p>
+          <div class="feature-tags"><span>Export</span><span>Minecraft</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section workflow-section" id="nasil-calisir">
+      <div class="wrap">
+        <div class="section-intro">
+          <span class="section-kicker">KULLANIM</span>
+          <h2>İş akışı basit ve hızlı.</h2>
+          <p>Bir model veya şematik dosyasıyla başla, düzenlemeni yap ve çıktını al.</p>
+        </div>
+        <div class="workflow">
+          <article><div class="step-number">01 <svg><use href="#cube"/></svg></div><h3>İçe aktar</h3><p>3D modelini veya şematik dosyanı aç.</p></article>
+          <article><div class="step-number">02 <svg><use href="#grid"/></svg></div><h3>Dönüştür</h3><p>Modeli blok yapısına çevir ya da mevcut şematiği düzenleme alanına getir.</p></article>
+          <article><div class="step-number">03 <svg><use href="#brush"/></svg></div><h3>Düzenle</h3><p>Boyama, akıllı seçim, parçalar ve kesit araçlarıyla modelini şekillendir.</p></article>
+          <article><div class="step-number">04 <svg><use href="#export"/></svg></div><h3>Dışa aktar</h3><p>Çalışmanı Minecraft'ta kullanmak için hazır hale getir.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap pricing-section" id="fiyat">
+      <div class="section-intro">
+        <span class="section-kicker">FİYATLANDIRMA</span>
+        <h2>Tek paket, tek fiyat.</h2>
+        <p>Aylık lisans ile tüm temel düzenleme araçlarına erişim sağla.</p>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-main">
+          <div class="plan-name">
+            <img src="assets/logo.svg" alt="" width="44" height="44">
+            <div><h3>NYXEN Studio</h3><p>Aylık lisans</p></div>
+          </div>
+          <div class="price"><strong>350<span>₺</span></strong><span>/ ay</span></div>
+          <p class="price-desc">Lisans anahtarı ile etkinleşen, aylık kullanım paketidir.</p>
+          <div class="pricing-actions">
+            <button class="button buy-button" type="button" data-buy>Lisans satın al <svg><use href="#arrow"/></svg></button>
+            <a class="button button-secondary buy-discord" href="https://discord.gg/8czMRFbEye" target="_blank" rel="noreferrer"><svg><use href="#discord"/></svg> Discord</a>
+          </div>
+          <small>Satın alma ve destek için Discord sunucusu kullanılabilir.</small>
+        </div>
+
+        <div class="pricing-features">
+          <h4>Pakete dahil</h4>
+          <ul>
+            <li><svg><use href="#check"/></svg> 3D model düzenleme</li>
+            <li><svg><use href="#check"/></svg> Şematik dosyası yükleme</li>
+            <li><svg><use href="#check"/></svg> Boyama ve damlalık araçları</li>
+            <li><svg><use href="#check"/></svg> Akıllı alan seçimi</li>
+            <li><svg><use href="#check"/></svg> Parça ve kesit yönetimi</li>
+            <li><svg><use href="#check"/></svg> Minecraft'a dışa aktarma</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap faq-section" id="sss">
+      <div class="faq-intro">
+        <span class="section-kicker">DESTEK</span>
+        <h2>Sıkça sorulan sorular</h2>
+        <p>Lisans, dosya desteği ve kullanım akışı hakkında kısa cevaplar.</p>
+      </div>
+      <div class="faq-list">
+        <details><summary>NYXEN Studio nedir?<span>+</span></summary><p>3D modelleri ve şematik dosyalarını Minecraft bloklarıyla düzenlemek ve oyun içinde kullanıma hazırlamak için geliştirilmiş bir masaüstü uygulamasıdır.</p></details>
+        <details><summary>Şematik dosyası yükleyebilir miyim?<span>+</span></summary><p>Evet. Mevcut şematik dosyalarını içe aktarıp blok, renk ve parça düzenlemeleri yapabilirsin.</p></details>
+        <details><summary>NYXEN Studio ne kadar?<span>+</span></summary><p>Tek bir aylık paket bulunur. Fiyatı 350 TL'dir.</p></details>
+        <details><summary>Modeli dönüştürdükten sonra düzenleyebilir miyim?<span>+</span></summary><p>Evet. Boyama, damlalık, akıllı seçim, model parçaları ve kesit araçları ile dönüştürülmüş yapı üzerinde çalışabilirsin.</p></details>
+        <details><summary>Satın alma ve destek için nereye ulaşabilirim?<span>+</span></summary><p>Site üzerindeki Discord bağlantısından topluluğa katılabilir, destek alabilir ve satın alma sürecine yönlenebilirsin.</p></details>
+        <details><summary>Hangi Minecraft sürümleriyle çalışır?<span>+</span></summary><p>Uygulama Minecraft Java tarafındaki çalışma akışına göre tasarlanmıştır. Sürüm seçimi uygulama içinden yapılabilir.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap closing">
+      <div>
+        <span class="section-kicker">NYXEN STUDIO</span>
+        <h2>Modelini düzenlemeye başla.</h2>
+      </div>
+      <div class="closing-actions">
+        <a class="button" href="#fiyat">Lisans al <svg><use href="#arrow"/></svg></a>
+        <a class="button button-secondary" href="https://discord.gg/8czMRFbEye" target="_blank" rel="noreferrer"><svg><use href="#discord"/></svg> Discord</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <div>
+      <a class="brand" href="#anasayfa"><img src="assets/logo.svg" alt="" width="30" height="30"><span>NYXEN<span class="brand-sub">STUDIO</span></span></a>
+      <p>© <span id="year">2026</span> NYXEN Studio.</p>
+    </div>
+    <div class="footer-right">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#fiyat">Fiyat</a>
+      <a href="#sss">SSS</a>
+      <a href="https://discord.gg/8czMRFbEye" target="_blank" rel="noreferrer">Discord</a>
+      <p>Minecraft veya Mojang Studios ile bağlantılı değildir.</p>
+    </div>
+  </footer>
+
+  <dialog id="image-dialog" class="image-dialog">
+    <form method="dialog">
+      <button class="close-dialog" aria-label="Kapat">×</button>
+      <img src="assets/studio.webp" alt="NYXEN Studio tam ekran görüntüsü">
+    </form>
+  </dialog>
+
+  <dialog id="purchase-dialog">
+    <form method="dialog">
+      <button class="close-dialog" aria-label="Kapat">×</button>
+      <img src="assets/logo.svg" width="44" height="44" alt="">
+      <h2>NYXEN Studio</h2>
+      <p>350 TL / ay</p>
+      <p>Satın alma ve destek için Discord sunucusuna geçebilirsin.</p>
+      <a class="button" href="https://discord.gg/8czMRFbEye" target="_blank" rel="noreferrer"><svg><use href="#discord"/></svg> Discord'a git</a>
+    </form>
+  </dialog>
+</body>
+</html>
